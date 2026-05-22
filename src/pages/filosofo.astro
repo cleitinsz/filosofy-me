@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../components/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import PhilosopherGame from '../components/PhilosopherGame.tsx';
+import { encodeAnswer, pickForDate, todayISO, type DailyIndex } from '../lib/daily';
+
+const ideas = await getCollection('ideas');
+const philosophers = await getCollection('philosophers');
+
+const ideaIndex: DailyIndex = Object.fromEntries(
+  ideas.map(i => [i.data.data_publicacao, i.data.filosofo])
+);
+
+const today = todayISO();
+const targetSlug = pickForDate(ideaIndex, today);
+const encoded = encodeAnswer(targetSlug);
+
+const philosophersInfo = philosophers.map(p => {
+  const [nasc] = p.data.epoca.split('-');
+  return {
+    slug: p.data.slug ?? p.slug,
+    nome: p.data.nome,
+    anoNasc: parseInt(nasc, 10),
+    regiao: p.data.regiao,
+    tradicao: p.data.tradicao,
+    escola: p.data.escola,
+    ramos: p.data.ramos,
+    influencias: p.data.influencias,
+  };
+});
+---
+<BaseLayout title="Filosofy — Filósofo do dia">
+  <SiteHeader active="filosofo" />
+  <section class="fy-hero">
+    <div class="eyebrow">Filósofo do dia</div>
+    <h1>Adivinhe quem pensou</h1>
+    <p class="sub">Quem é o filósofo por trás da ideia de hoje? Você tem 6 tentativas e feedback por categoria.</p>
+  </section>
+  <PhilosopherGame client:load date={today} encodedSlug={encoded} philosophers={philosophersInfo} />
+</BaseLayout>

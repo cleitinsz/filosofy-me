@@ -1,9 +1,41 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../components/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import ConceptGame from '../components/ConceptGame.tsx';
+import { encodeAnswer, pickForDate, todayISO, type DailyIndex } from '../lib/daily';
+
+const ideas = await getCollection('ideas');
+const philosophers = await getCollection('philosophers');
+
+const index: DailyIndex = Object.fromEntries(
+  ideas.map(i => [i.data.data_publicacao, i.data.slug ?? i.slug])
+);
+
+const today = todayISO();
+const slug = pickForDate(index, today);
+const encoded = encodeAnswer(slug);
+
+const philosopherTradicao = new Map(
+  philosophers.map(p => [p.data.slug ?? p.slug, p.data.tradicao])
+);
+
+const concepts = ideas.map(i => ({
+  slug: i.data.slug ?? i.slug,
+  nome: i.data.nome,
+  filosofo: i.data.filosofo,
+  filosofoTradicao: philosopherTradicao.get(i.data.filosofo) ?? '',
+  epoca: i.data.epoca,
+  ramo: i.data.ramo,
+  escola: i.data.escola,
+}));
 ---
-<BaseLayout title="Filosofy">
-  <main style="padding: 64px; text-align: center;">
-    <h1>Filosofy</h1>
-    <p>Uma ideia filosófica por dia.</p>
-  </main>
+<BaseLayout title="Filosofy — Ideia do dia">
+  <SiteHeader active="conceito" />
+  <section class="fy-hero">
+    <div class="eyebrow">Ideia do dia</div>
+    <h1>Adivinhe o conceito</h1>
+    <p class="sub">Você tem 6 tentativas para descobrir o conceito filosófico de hoje. O feedback por categoria guia o caminho.</p>
+  </section>
+  <ConceptGame client:load date={today} encodedSlug={encoded} concepts={concepts} />
 </BaseLayout>

@@ -1,0 +1,18 @@
+---
+interface Props {
+  active?: 'conceito' | 'filosofo' | 'arquivo' | 'sobre';
+}
+const { active } = Astro.props;
+function cls(name: string) { return active === name ? 'active' : ''; }
+---
+<header class="fy-header">
+  <a href="/" class="fy-logo lg" aria-label="Filosofy">
+    Filos<span class="o"></span>fy
+  </a>
+  <nav class="nav">
+    <a href="/" class={cls('conceito')}>Conceito</a>
+    <a href="/filosofo" class={cls('filosofo')}>Filósofo</a>
+    <a href="/arquivo" class={cls('arquivo')}>Arquivo</a>
+    <a href="/sobre" class={cls('sobre')}>Sobre</a>
+  </nav>
+</header>

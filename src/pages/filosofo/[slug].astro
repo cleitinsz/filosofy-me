@@ -1,0 +1,101 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '../../components/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import RelationCard from '../../components/RelationCard.astro';
+
+export async function getStaticPaths() {
+  const philosophers = await getCollection('philosophers');
+  return philosophers.map(p => ({
+    params: { slug: p.data.slug ?? p.slug },
+    props: { philosopher: p },
+  }));
+}
+
+const { philosopher } = Astro.props;
+const { Content } = await philosopher.render();
+
+const allIdeas = await getCollection('ideas');
+const filSlug = philosopher.data.slug ?? philosopher.slug;
+const ideasDoFilosofo = allIdeas.filter(i => i.data.filosofo === filSlug);
+
+const influencias = (await Promise.all(
+  (philosopher.data.influencias ?? []).map((s: string) => getEntry('philosophers', s))
+)).filter(Boolean);
+
+const influenciou = (await Promise.all(
+  (philosopher.data.influenciou ?? []).map((s: string) => getEntry('philosophers', s))
+)).filter(Boolean);
+---
+<BaseLayout title={`${philosopher.data.nome} — Filosofy`}>
+  <SiteHeader />
+  <article class="fy-article" style="padding-top:48px;">
+    <div class="fy-meta">
+      <span>{philosopher.data.epoca}</span>
+      <span class="dot">·</span>
+      <span>{philosopher.data.tradicao}</span>
+      <span class="dot">·</span>
+      <span>{philosopher.data.escola.join(', ')}</span>
+    </div>
+    <h1 class="fy-h1">{philosopher.data.nome}</h1>
+    <div class="fy-body">
+      <Content />
+    </div>
+
+    <div class="fy-relations">
+      {ideasDoFilosofo.length > 0 && (
+        <section class="fy-rel-section">
+          <div class="fy-rel-head">
+            <h4>Ideias deste filósofo</h4>
+            <span class="all">{ideasDoFilosofo.length}</span>
+          </div>
+          <div class="fy-rel-cards">
+            {ideasDoFilosofo.map(i => (
+              <RelationCard
+                href={`/ideia/${i.data.slug ?? i.slug}`}
+                title={i.data.nome}
+                subtitle={i.data.escola}
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {influencias.length > 0 && (
+        <section class="fy-rel-section">
+          <div class="fy-rel-head">
+            <h4>Influências</h4>
+            <span class="all">{influencias.length}</span>
+          </div>
+          <div class="fy-rel-cards">
+            {influencias.map((p: any) => (
+              <RelationCard
+                href={`/filosofo/${p.data.slug ?? p.slug}`}
+                title={p.data.nome}
+                subtitle={p.data.epoca}
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {influenciou.length > 0 && (
+        <section class="fy-rel-section">
+          <div class="fy-rel-head">
+            <h4>Influenciou</h4>
+            <span class="all">{influenciou.length}</span>
+          </div>
+          <div class="fy-rel-cards">
+            {influenciou.map((p: any) => (
+              <RelationCard
+                href={`/filosofo/${p.data.slug ?? p.slug}`}
+                title={p.data.nome}
+                subtitle={p.data.epoca}
+              />
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  </article>
+</BaseLayout>

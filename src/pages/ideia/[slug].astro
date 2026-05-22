@@ -1,0 +1,84 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '../../components/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import RelationCard from '../../components/RelationCard.astro';
+
+export async function getStaticPaths() {
+  const ideas = await getCollection('ideas');
+  return ideas.map(i => ({
+    params: { slug: i.data.slug ?? i.slug },
+    props: { idea: i },
+  }));
+}
+
+const { idea } = Astro.props;
+const { Content } = await idea.render();
+const filosofo = await getEntry('philosophers', idea.data.filosofo);
+
+const similares = (await Promise.all(
+  (idea.data.similares ?? []).map((s: string) => getEntry('ideas', s))
+)).filter(Boolean);
+
+const divergentes = (await Promise.all(
+  (idea.data.divergentes ?? []).map((s: string) => getEntry('ideas', s))
+)).filter(Boolean);
+---
+<BaseLayout title={`${idea.data.nome} — Filosofy`}>
+  <SiteHeader />
+  <article class="fy-article" style="padding-top:48px;">
+    <div class="fy-meta">
+      <span>{filosofo?.data.nome}</span>
+      <span class="dot">·</span>
+      <span>{idea.data.epoca}</span>
+      <span class="dot">·</span>
+      <span>{idea.data.escola}</span>
+    </div>
+    <h1 class="fy-h1">{idea.data.nome}</h1>
+    <div class="fy-body">
+      <Content />
+    </div>
+
+    {(similares.length > 0 || divergentes.length > 0) && (
+      <div class="fy-relations">
+        {similares.length > 0 && (
+          <section class="fy-rel-section">
+            <div class="fy-rel-head">
+              <h4>Ideias similares</h4>
+              <span class="all">{similares.length}</span>
+            </div>
+            <div class="fy-rel-cards">
+              {similares.map((s: any) => (
+                <RelationCard
+                  href={`/ideia/${s.data.slug ?? s.slug}`}
+                  title={s.data.nome}
+                  subtitle={s.data.escola}
+                  kind="similar"
+                />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {divergentes.length > 0 && (
+          <section class="fy-rel-section">
+            <div class="fy-rel-head">
+              <h4>Ideias divergentes</h4>
+              <span class="all">{divergentes.length}</span>
+            </div>
+            <div class="fy-rel-cards">
+              {divergentes.map((d: any) => (
+                <RelationCard
+                  href={`/ideia/${d.data.slug ?? d.slug}`}
+                  title={d.data.nome}
+                  subtitle={d.data.escola}
+                  kind="divergent"
+                />
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+    )}
+  </article>
+</BaseLayout>

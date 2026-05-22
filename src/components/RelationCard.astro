@@ -1,0 +1,14 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  subtitle?: string;
+  kind?: 'similar' | 'divergent';
+}
+const { href, title, subtitle, kind = 'similar' } = Astro.props;
+const cls = kind === 'divergent' ? 'fy-rel-card divergent' : 'fy-rel-card';
+---
+<a href={href} class={cls}>
+  <div class="title">{title}</div>
+  {subtitle && <div class="sub">{subtitle}</div>}
+</a>

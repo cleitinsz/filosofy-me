@@ -4,6 +4,7 @@ import BaseLayout from '../components/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import ConceptGame from '../components/ConceptGame.tsx';
 import { encodeAnswer, pickForDate, todayISO, type DailyIndex } from '../lib/daily';
+import DevPanel from '../components/DevPanel.tsx';
 
 const ideas = await getCollection('ideas');
 const philosophers = await getCollection('philosophers');
@@ -38,4 +39,12 @@ const concepts = ideas.map(i => ({
     <p class="sub">Você tem 6 tentativas para descobrir o conceito filosófico de hoje. O feedback por categoria guia o caminho.</p>
   </section>
   <ConceptGame client:only="preact" date={today} encodedSlug={encoded} concepts={concepts} />
+  {import.meta.env.DEV && (
+    <DevPanel
+      client:only="preact"
+      mode="concept"
+      date={today}
+      options={concepts.map(c => ({ slug: c.slug, nome: c.nome }))}
+    />
+  )}
 </BaseLayout>

@@ -15,15 +15,28 @@ interface Props {
   concepts: ConceptInfo[];
 }
 
+function readForceSlug(): string | null {
+  try {
+    const url = new URL(window.location.href);
+    return url.searchParams.get('force');
+  } catch { return null; }
+}
+
 export default function ConceptGame({ date, encodedSlug, concepts }: Props) {
-  const targetSlug = decodeAnswerClient(encodedSlug);
-  const target = concepts.find(c => c.slug === targetSlug)!;
+  const forcedSlug = readForceSlug();
+  const defaultSlug = decodeAnswerClient(encodedSlug);
+  const targetSlug = forcedSlug ?? defaultSlug;
+  const target =
+    concepts.find(c => c.slug === targetSlug) ??
+    concepts.find(c => c.slug === defaultSlug)!;
+
+  const storageDate = forcedSlug ? `${date}:${forcedSlug}` : date;
 
   const [state, setState] = useState<GameState>(() =>
-    loadGame('concept', date) ?? { guesses: [], status: 'playing' }
+    loadGame('concept', storageDate) ?? { guesses: [], status: 'playing' }
   );
 
-  useEffect(() => { saveGame('concept', date, state); }, [state, date]);
+  useEffect(() => { saveGame('concept', storageDate, state); }, [state, storageDate]);
 
   function submit(slug: string) {
     if (state.status !== 'playing') return;

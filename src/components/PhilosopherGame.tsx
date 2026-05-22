@@ -15,15 +15,28 @@ interface Props {
   philosophers: PhilosopherInfo[];
 }
 
+function readForceSlug(): string | null {
+  try {
+    const url = new URL(window.location.href);
+    return url.searchParams.get('force');
+  } catch { return null; }
+}
+
 export default function PhilosopherGame({ date, encodedSlug, philosophers }: Props) {
-  const targetSlug = decodeAnswerClient(encodedSlug);
-  const target = philosophers.find(p => p.slug === targetSlug)!;
+  const forcedSlug = readForceSlug();
+  const defaultSlug = decodeAnswerClient(encodedSlug);
+  const targetSlug = forcedSlug ?? defaultSlug;
+  const target =
+    philosophers.find(p => p.slug === targetSlug) ??
+    philosophers.find(p => p.slug === defaultSlug)!;
+
+  const storageDate = forcedSlug ? `${date}:${forcedSlug}` : date;
 
   const [state, setState] = useState<GameState>(() =>
-    loadGame('philosopher', date) ?? { guesses: [], status: 'playing' }
+    loadGame('philosopher', storageDate) ?? { guesses: [], status: 'playing' }
   );
 
-  useEffect(() => { saveGame('philosopher', date, state); }, [state, date]);
+  useEffect(() => { saveGame('philosopher', storageDate, state); }, [state, storageDate]);
 
   function submit(slug: string) {
     if (state.status !== 'playing') return;

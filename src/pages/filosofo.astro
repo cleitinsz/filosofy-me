@@ -4,6 +4,7 @@ import BaseLayout from '../components/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import PhilosopherGame from '../components/PhilosopherGame.tsx';
 import { encodeAnswer, pickForDate, todayISO, type DailyIndex } from '../lib/daily';
+import DevPanel from '../components/DevPanel.tsx';
 
 const ideas = await getCollection('ideas');
 const philosophers = await getCollection('philosophers');
@@ -38,4 +39,12 @@ const philosophersInfo = philosophers.map(p => {
     <p class="sub">Quem é o filósofo por trás da ideia de hoje? Você tem 6 tentativas e feedback por categoria.</p>
   </section>
   <PhilosopherGame client:only="preact" date={today} encodedSlug={encoded} philosophers={philosophersInfo} />
+  {import.meta.env.DEV && (
+    <DevPanel
+      client:only="preact"
+      mode="philosopher"
+      date={today}
+      options={philosophersInfo.map(p => ({ slug: p.slug, nome: p.nome }))}
+    />
+  )}
 </BaseLayout>

@@ -157,7 +157,7 @@
   gap: 8px;
 }
 .fy-cell {
-  height: 64px;
+  min-height: 64px;
   border: 1px dashed var(--rule);
   border-radius: var(--r-sm);
   display: flex;
@@ -169,9 +169,11 @@
   color: var(--ink);
   background: transparent;
   text-align: center;
-  padding: 6px 10px;
+  padding: 8px 10px;
   position: relative;
   transition: transform .15s ease, border-color .15s;
+  line-height: 1.25;
+  word-break: break-word;
 }
 .fy-cell.filled {
   border: 1px solid var(--rule);
@@ -516,7 +518,7 @@
 .fy-mobile .fy-hero h1 { font-size: 38px; }
 .fy-mobile .fy-hero .sub { font-size: 15px; }
 .fy-mobile .fy-game { padding: 0 22px; }
-.fy-mobile .fy-cell { height: 48px; font-size: 12px; padding: 4px 6px; }
+.fy-mobile .fy-cell { min-height: 48px; font-size: 12px; padding: 4px 6px; }
 .fy-mobile .fy-col-head { font-size: 9px; }
 .fy-mobile .fy-cols, .fy-mobile .fy-row {
   grid-template-columns: 1.4fr 0.9fr 0.9fr 0.9fr 1.1fr;

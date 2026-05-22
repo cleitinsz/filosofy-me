@@ -3,7 +3,7 @@ import { defineCollection, z } from 'astro:content';
 const philosophers = defineCollection({
   type: 'content',
   schema: z.object({
-    slug: z.string(),
+    slug: z.string().optional(),
     nome: z.string(),
     epoca: z.string(),
     seculo: z.string(),
@@ -19,7 +19,7 @@ const philosophers = defineCollection({
 const ideas = defineCollection({
   type: 'content',
   schema: z.object({
-    slug: z.string(),
+    slug: z.string().optional(),
     nome: z.string(),
     filosofo: z.string(),
     epoca: z.number().int(),

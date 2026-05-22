@@ -1,0 +1,112 @@
+/** @jsxImportSource preact */
+import { useState, useEffect } from 'preact/hooks';
+import Autocomplete from './Autocomplete';
+import GuessRow from './GuessRow';
+import { compareConcept, type ConceptInfo } from '../lib/compare-concept';
+import { decodeAnswerClient } from '../lib/daily';
+import { loadGame, saveGame, type GameState } from '../lib/storage';
+
+const MAX_GUESSES = 6;
+const COLUMNS = ['Conceito', 'Época', 'Ramo', 'Escola', 'Filósofo'];
+
+interface Props {
+  date: string;
+  encodedSlug: string;
+  concepts: ConceptInfo[];
+}
+
+export default function ConceptGame({ date, encodedSlug, concepts }: Props) {
+  const targetSlug = decodeAnswerClient(encodedSlug);
+  const target = concepts.find(c => c.slug === targetSlug)!;
+
+  const [state, setState] = useState<GameState>(() =>
+    loadGame('concept', date) ?? { guesses: [], status: 'playing' }
+  );
+
+  useEffect(() => { saveGame('concept', date, state); }, [state, date]);
+
+  function submit(slug: string) {
+    if (state.status !== 'playing') return;
+    const guess = concepts.find(c => c.slug === slug);
+    if (!guess) return;
+    const next: GameState = { ...state, guesses: [...state.guesses, slug] };
+    if (guess.slug === target.slug) {
+      next.status = 'won';
+      next.solvedAt = Date.now();
+    } else if (next.guesses.length >= MAX_GUESSES) {
+      next.status = 'lost';
+    }
+    setState(next);
+  }
+
+  const results = state.guesses.map(slug => {
+    const g = concepts.find(c => c.slug === slug)!;
+    return compareConcept(g, target);
+  });
+
+  const remaining = MAX_GUESSES - state.guesses.length;
+
+  // Remaining options (don't suggest already-guessed)
+  const remainingOptions = concepts
+    .filter(c => !state.guesses.includes(c.slug))
+    .map(c => ({ slug: c.slug, nome: c.nome, meta: `${c.epoca} · ${c.escola}` }));
+
+  return (
+    <div class="fy-game" style={{ marginTop: 24 }}>
+      {state.status === 'won' && (
+        <div class="fy-win">
+          <div class="left">
+            <div class="eyebrow">Acertou em {state.guesses.length} {state.guesses.length === 1 ? 'tentativa' : 'tentativas'}</div>
+            <h3>{target.nome}</h3>
+          </div>
+          <a href={`/ideia/${target.slug}`} class="right">Ler sobre {target.nome} →</a>
+        </div>
+      )}
+
+      {state.status === 'lost' && (
+        <div class="fy-win" style={{ borderColor: 'var(--ink-3)' }}>
+          <div class="left">
+            <div class="eyebrow" style={{ color: 'var(--ink-3)' }}>Sem acerto hoje</div>
+            <h3>A resposta era {target.nome}</h3>
+          </div>
+          <a href={`/ideia/${target.slug}`} class="right">Saiba mais →</a>
+        </div>
+      )}
+
+      <div class="fy-cols">
+        {COLUMNS.map(c => <div key={c} class="fy-col-head" style={{ textAlign: 'center' }}>{c}</div>)}
+      </div>
+
+      <div class="fy-grid">
+        {results.map((r, i) => (
+          <GuessRow key={i} cells={[
+            { label: r.guess.nome, status: r.exact ? 'correct' : 'wrong' },
+            { label: String(r.guess.epoca), status: r.epoca },
+            { label: r.guess.ramo, status: r.ramo },
+            { label: r.guess.escola, status: r.escola },
+            { label: r.guess.filosofo, status: r.filosofo },
+          ]} />
+        ))}
+        {/* Render empty placeholder rows for remaining attempts */}
+        {state.status === 'playing' && Array.from({ length: remaining }).map((_, i) => (
+          <div key={`empty-${i}`} class="fy-row">
+            {COLUMNS.map((_, j) => <div key={j} class="fy-cell" />)}
+          </div>
+        ))}
+      </div>
+
+      {state.status === 'playing' && (
+        <>
+          <Autocomplete
+            options={remainingOptions}
+            onSelect={submit}
+            placeholder="Digite um conceito filosófico…"
+          />
+          <p class="fy-foot-counter">
+            {remaining} {remaining === 1 ? 'tentativa restante' : 'tentativas restantes'}
+          </p>
+        </>
+      )}
+    </div>
+  );
+}

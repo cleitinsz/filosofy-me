@@ -1,0 +1,50 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../components/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { todayISO } from '../lib/daily';
+
+const ideas = await getCollection('ideas');
+const today = todayISO();
+const passadas = ideas
+  .filter(i => i.data.data_publicacao < today)
+  .sort((a, b) => b.data.data_publicacao.localeCompare(a.data.data_publicacao));
+
+// Group by year
+const byYear = new Map<string, typeof passadas>();
+for (const i of passadas) {
+  const year = i.data.data_publicacao.slice(0, 4);
+  if (!byYear.has(year)) byYear.set(year, []);
+  byYear.get(year)!.push(i);
+}
+
+function formatDate(iso: string): string {
+  const [y, m, d] = iso.split('-');
+  const months = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  return `${parseInt(d, 10).toString().padStart(2, '0')} ${months[parseInt(m, 10) - 1]}`;
+}
+---
+<BaseLayout title="Arquivo — Filosofy">
+  <SiteHeader active="arquivo" />
+  <div class="fy-arch" style="padding-top:48px;">
+    <h1 class="fy-h1" style="font-size:48px;">Arquivo</h1>
+    <p class="fy-lede" style="margin-top:8px;">Todas as ideias publicadas até hoje.</p>
+
+    {passadas.length === 0 && (
+      <p class="fy-foot-counter" style="margin-top:48px;">Ainda não há ideias passadas. Volte amanhã.</p>
+    )}
+
+    {[...byYear.entries()].map(([year, list]) => (
+      <section>
+        <div class="fy-arch-year">{year}</div>
+        {list.map(i => (
+          <a href={`/ideia/${i.data.slug ?? i.slug}`} class="fy-arch-row" style="text-decoration:none;color:inherit;display:grid;">
+            <div class="date">{formatDate(i.data.data_publicacao)}</div>
+            <div class="name">{i.data.nome}</div>
+            <div class="meta">{i.data.escola} · {i.data.ramo}</div>
+          </a>
+        ))}
+      </section>
+    ))}
+  </div>
+</BaseLayout>

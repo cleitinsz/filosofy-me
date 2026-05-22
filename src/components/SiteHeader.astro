@@ -1,4 +1,5 @@
 ---
+import ThemeToggle from './ThemeToggle.tsx';
 interface Props {
   active?: 'conceito' | 'filosofo' | 'arquivo' | 'sobre';
 }
@@ -14,5 +15,6 @@ function cls(name: string) { return active === name ? 'active' : ''; }
     <a href="/filosofo" class={cls('filosofo')}>Filósofo</a>
     <a href="/arquivo" class={cls('arquivo')}>Arquivo</a>
     <a href="/sobre" class={cls('sobre')}>Sobre</a>
+    <ThemeToggle client:only="preact" />
   </nav>
 </header>

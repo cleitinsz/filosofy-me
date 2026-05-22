@@ -14,7 +14,16 @@ const { title, description = 'Filosofy — uma ideia filosófica por dia' } = As
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..700,0..100&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 </head>
-<body class="fy dark">
+<body class="fy">
+  <script is:inline>
+    (() => {
+      try {
+        if (localStorage.getItem('filosofy:theme') === 'dark') {
+          document.body.classList.add('dark');
+        }
+      } catch {}
+    })();
+  </script>
   <slot />
 </body>
 </html>

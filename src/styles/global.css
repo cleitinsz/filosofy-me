@@ -65,6 +65,46 @@
   text-rendering: optimizeLegibility;
   font-feature-settings: "ss01", "cv11";
 }
+
+/* ----- Dark theme overrides ----- */
+.fy.dark {
+  --bg: #14110D;
+  --bg-card: #1C1814;
+  --bg-sunken: #100D09;
+  --rule: #2C2820;
+  --rule-soft: #221E18;
+
+  --ink: #F2EDE2;
+  --ink-2: #BDB6A4;
+  --ink-3: #847C6E;
+  --ink-4: #544D43;
+
+  --carmim: #D33A52;
+  --carmim-ink: #F4B8C2;
+  --carmim-wash: #2A1014;
+
+  --correct: #4f7a5c;
+  --correct-ink: #d8e8de;
+  --partial: #b8923e;
+  --partial-ink: #1c1407;
+  --wrong: #3a3733;
+  --wrong-ink: #b8b3a8;
+  --sky: #6f9cbf;
+
+  --similar-wash: #1A2520;
+  --similar-rule: #2A3A32;
+  --divergent-wash: #261619;
+  --divergent-rule: #3A2428;
+}
+.fy.dark .fy-cell.filled { border-color: var(--rule); }
+.fy.dark .fy-input { background: var(--bg-card); color: var(--ink); border-color: var(--ink-2); }
+.fy.dark .fy-suggest { background: var(--bg-card); box-shadow: 0 8px 22px rgba(0,0,0,.5); }
+.fy.dark .fy-suggest .item:hover, .fy.dark .fy-suggest .item.active { background: var(--bg-sunken); }
+.fy.dark .fy-win { background: var(--bg-card); }
+.fy.dark .fy-rel-card { box-shadow: 0 1px 0 rgba(0,0,0,0.3); }
+.fy.dark .fy-logo .o { border-color: var(--carmim); }
+.fy.dark .fy-arch-row:hover .name { color: var(--carmim); }
+
 .fy h1, .fy h2, .fy h3, .fy h4 {
   font-family: var(--serif);
   font-weight: 380;

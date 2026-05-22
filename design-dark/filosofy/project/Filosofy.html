@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Filosofy — Identidade & Mockups</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..700,0..100&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="tokens.css" />
+
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; }
+  body { background: #f0eee9; font-family: 'Inter', system-ui, sans-serif; }
+  /* Each artboard hides outer scrollbars */
+  .fy-art { overflow: hidden; background: var(--bg); }
+</style>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="components.jsx"></script>
+<script type="text/babel" src="artboard-styleguide.jsx"></script>
+<script type="text/babel" src="artboard-game.jsx"></script>
+<script type="text/babel" src="artboard-editorial.jsx"></script>
+<script type="text/babel" src="artboard-mobile.jsx"></script>
+
+<script type="text/babel">
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "dark": false,
+  "accent": "#9B1B30"
+}/*EDITMODE-END*/;
+
+const App = () => {
+  const [t, setTweak] = window.useTweaks(TWEAK_DEFAULTS);
+
+  // Apply dark class to all .fy surfaces + override --carmim
+  React.useEffect(() => {
+    document.querySelectorAll('.fy').forEach(el => {
+      const forceDark = !!el.closest('.fy-dark-art');
+      el.classList.toggle('dark', forceDark || !!t.dark);
+    });
+    document.querySelectorAll('.fy-dark-art').forEach(el => {
+      el.style.background = '#14110D';
+    });
+    document.body.style.background = t.dark ? '#0c0a08' : '#f0eee9';
+    // Override accent globally (only in light mode; dark uses brightened variant)
+    const accentStyle = document.getElementById('fy-accent-override') || (() => {
+      const s = document.createElement('style'); s.id = 'fy-accent-override'; document.head.appendChild(s); return s;
+    })();
+    if (t.accent !== '#9B1B30') {
+      accentStyle.textContent = `.fy:not(.dark) { --carmim: ${t.accent}; }`;
+    } else {
+      accentStyle.textContent = '';
+    }
+  });
+
+  return (
+  <>
+  <DesignCanvas>
+
+    <DCSection id="brand" title="Marca & sistema" subtitle="Tokens, logotipo, tipografia">
+      <DCArtboard id="styleguide" label="Manual de identidade" width={1280} height={1680}>
+        <div className="fy-art" style={{ width: 1280, height: 1680 }}>
+          <StyleGuide />
+        </div>
+      </DCArtboard>
+    </DCSection>
+
+    <DCSection id="game" title="Jogo · desktop" subtitle="Três estados da página principal">
+      <DCArtboard id="home-empty" label="01 · Home · estado inicial" width={1280} height={900}>
+        <div className="fy-art" style={{ width: 1280, height: 900 }}>
+          <HomeEmpty />
+        </div>
+      </DCArtboard>
+      <DCArtboard id="home-mid" label="02 · Home · 2 palpites + autocomplete" width={1280} height={900}>
+        <div className="fy-art" style={{ width: 1280, height: 900 }}>
+          <HomeMid />
+        </div>
+      </DCArtboard>
+      <DCArtboard id="home-won" label="03 · Home · acerto em 3" width={1280} height={1000}>
+        <div className="fy-art" style={{ width: 1280, height: 1000 }}>
+          <HomeWon />
+        </div>
+      </DCArtboard>
+      <DCArtboard id="phil-game" label="04 · Filósofo · jogo paralelo" width={1280} height={900}>
+        <div className="fy-art" style={{ width: 1280, height: 900 }}>
+          <PhilosopherGame />
+        </div>
+      </DCArtboard>
+    </DCSection>
+
+    <DCSection id="editorial" title="Páginas editoriais" subtitle="Biblioteca de ideias e filósofos">
+      <DCArtboard id="idea" label="05 · Ideia · /ideia/eterno-retorno" width={1280} height={2080}>
+        <div className="fy-art" style={{ width: 1280, height: 2080 }}>
+          <IdeaPage />
+        </div>
+      </DCArtboard>
+      <DCArtboard id="phil" label="06 · Filósofo · /filosofo/nietzsche" width={1280} height={2200}>
+        <div className="fy-art" style={{ width: 1280, height: 2200 }}>
+          <PhilosopherPage />
+        </div>
+      </DCArtboard>
+      <DCArtboard id="arch" label="07 · Arquivo · /arquivo" width={1280} height={1500}>
+        <div className="fy-art" style={{ width: 1280, height: 1500 }}>
+          <ArchivePage />
+        </div>
+      </DCArtboard>
+    </DCSection>
+
+    <DCSection id="mobile" title="Mobile" subtitle="Jogo + leitura em telefone">
+      <DCArtboard id="m-home" label="08 · Mobile · jogo" width={390} height={840}>
+        <div className="fy-art" style={{ width: 390, height: 840 }}>
+          <MobileHome />
+        </div>
+      </DCArtboard>
+      <DCArtboard id="m-idea" label="09 · Mobile · ideia" width={390} height={960}>
+        <div className="fy-art" style={{ width: 390, height: 960 }}>
+          <MobileIdea />
+        </div>
+      </DCArtboard>
+    </DCSection>
+
+    <DCSection id="dark" title="Modo escuro" subtitle="Mesmo sistema, papel virado">
+      <DCArtboard id="d-home" label="10 · Home · dark · mid-game" width={1280} height={900}>
+        <div className="fy-art fy-dark-art" style={{ width: 1280, height: 900 }}>
+          <HomeMid />
+        </div>
+      </DCArtboard>
+      <DCArtboard id="d-won" label="11 · Home · dark · acerto" width={1280} height={1000}>
+        <div className="fy-art fy-dark-art" style={{ width: 1280, height: 1000 }}>
+          <HomeWon />
+        </div>
+      </DCArtboard>
+      <DCArtboard id="d-idea" label="12 · Ideia · dark" width={1280} height={2080}>
+        <div className="fy-art fy-dark-art" style={{ width: 1280, height: 2080 }}>
+          <IdeaPage />
+        </div>
+      </DCArtboard>
+      <DCArtboard id="d-arch" label="13 · Arquivo · dark" width={1280} height={1500}>
+        <div className="fy-art fy-dark-art" style={{ width: 1280, height: 1500 }}>
+          <ArchivePage />
+        </div>
+      </DCArtboard>
+      <DCArtboard id="d-mobile" label="14 · Mobile · dark · ideia" width={390} height={960}>
+        <div className="fy-art fy-dark-art" style={{ width: 390, height: 960 }}>
+          <MobileIdea />
+        </div>
+      </DCArtboard>
+    </DCSection>
+
+  </DesignCanvas>
+  <TweaksPanel>
+    <TweakSection label="Tema" />
+    <TweakToggle
+      label="Modo escuro (geral)"
+      value={t.dark}
+      onChange={(v) => setTweak('dark', v)}
+    />
+    <div style={{ fontSize: 10, color: 'rgba(41,38,27,.55)', lineHeight: 1.4, marginTop: -2 }}>
+      A seção “Modo escuro” no canvas mostra o tema escuro independentemente deste toggle.
+    </div>
+    <TweakSection label="Acento" />
+    <TweakColor
+      label="Cor do acento"
+      value={t.accent}
+      options={['#9B1B30', '#1F4F4A', '#3A2F6C', '#1A1A1A']}
+      onChange={(v) => setTweak('accent', v)}
+    />
+  </TweaksPanel>
+  </>
+  );
+};
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

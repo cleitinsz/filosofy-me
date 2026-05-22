@@ -63,6 +63,10 @@ export default function PhilosopherGame({ date, encodedSlug, philosophers }: Pro
     .filter(p => !state.guesses.includes(p.slug))
     .map(p => ({ slug: p.slug, nome: p.nome, meta: `${p.anoNasc} · ${p.escola.join(', ')}` }));
 
+  const slugToName = new Map(philosophers.map(p => [p.slug, p.nome]));
+  const formatInfluencias = (slugs: string[]) =>
+    slugs.map(s => slugToName.get(s) ?? s).join(', ') || '—';
+
   return (
     <div class="fy-game" style={{ marginTop: 24 }}>
       {state.status === 'won' && (
@@ -96,7 +100,7 @@ export default function PhilosopherGame({ date, encodedSlug, philosophers }: Pro
             { label: String(r.guess.anoNasc), status: r.epoca },
             { label: r.guess.regiao, status: r.regiao },
             { label: r.guess.escola.join('/') || '—', status: r.escola },
-            { label: r.guess.influencias.join(', ') || '—', status: r.influencias },
+            { label: formatInfluencias(r.guess.influencias), status: r.influencias },
           ]} />
         ))}
         {state.status === 'playing' && Array.from({ length: remaining }).map((_, i) => (

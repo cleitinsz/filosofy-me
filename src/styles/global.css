@@ -326,6 +326,148 @@
   white-space: nowrap;
 }
 
+/* Loss state of the win card */
+.fy-win.loss { border-color: var(--ink-2); }
+.fy-win.loss .left .eyebrow { color: var(--ink-3); }
+
+/* Win card v2 — primary share + secondary link */
+.fy-win-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+.fy-share-btn {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--carmim);
+  background: transparent;
+  border: 1.5px solid var(--carmim);
+  border-radius: var(--r-sm);
+  padding: 10px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: background .15s ease, color .15s ease;
+  cursor: pointer;
+}
+.fy-share-btn:hover { background: var(--carmim); color: var(--bg-card); }
+.fy-share-btn .arrow {
+  font-family: var(--serif);
+  font-size: 14px;
+  line-height: 1;
+  transform: translateY(-1px);
+}
+.fy-share-btn.copied {
+  background: var(--carmim);
+  color: var(--bg-card);
+  border-color: var(--carmim);
+}
+.fy-share-btn.copied .check {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  transform: translateY(-1px);
+}
+.fy-share-secondary {
+  font-family: var(--sans);
+  font-size: 12.5px;
+  color: var(--ink-3);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 2px;
+}
+.fy-share-secondary:hover { color: var(--ink); border-color: var(--ink-3); }
+
+/* Inline share preview */
+.fy-share-preview {
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px dashed var(--rule);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 28px;
+  align-items: start;
+}
+.fy-share-preview .left-col { min-width: 220px; }
+.fy-share-preview .preview-eyebrow {
+  font-family: var(--sans);
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 10px;
+}
+.fy-share-preview .preview-help {
+  font-family: var(--serif);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  font-variation-settings: "opsz" 60, "SOFT" 80;
+  max-width: 240px;
+}
+.fy-share-preview .preview-actions {
+  margin-top: 18px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.fy-share-preview .dismiss {
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--ink-3);
+  background: transparent;
+  border: 0;
+  padding: 6px 4px;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+.fy-share-preview .dismiss:hover { color: var(--ink); }
+
+.fy-share-block {
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--bg-sunken);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  padding: 18px 22px;
+  white-space: pre;
+  user-select: text;
+}
+.fy-share-block .head { color: var(--ink-3); letter-spacing: 0.04em; }
+.fy-share-block .grid {
+  font-size: 22px;
+  line-height: 1.18;
+  letter-spacing: 0.04em;
+  margin: 8px 0;
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', emoji;
+}
+.fy-share-block .url { color: var(--ink-3); font-size: 12px; letter-spacing: 0.06em; }
+
+/* Mobile adaptations for win/share */
+.fy-mobile .fy-win {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  padding: 18px 18px;
+}
+.fy-mobile .fy-win-actions { align-items: stretch; gap: 12px; }
+.fy-mobile .fy-share-btn { justify-content: center; padding: 12px 16px; font-size: 14px; }
+.fy-mobile .fy-share-secondary { text-align: center; align-self: center; }
+.fy-mobile .fy-share-preview {
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+  padding-top: 16px;
+}
+.fy-mobile .fy-share-preview .left-col { min-width: 0; }
+.fy-mobile .fy-share-block { font-size: 12px; padding: 14px 16px; }
+.fy-mobile .fy-share-block .grid { font-size: 20px; }
+
 /* ----- Idea page ----- */
 .fy-article {
   max-width: var(--col-read);

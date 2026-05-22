@@ -5,6 +5,8 @@ import GuessRow from './GuessRow';
 import { compareConcept, type ConceptInfo } from '../lib/compare-concept';
 import { decodeAnswerClient } from '../lib/daily';
 import { loadGame, saveGame, type GameState } from '../lib/storage';
+import { formatShare, type CellStatus } from '../lib/share';
+import ShareButton from './ShareButton';
 
 const MAX_GUESSES = 6;
 const COLUMNS = ['Conceito', 'Época', 'Ramo', 'Escola', 'Filósofo'];
@@ -66,25 +68,50 @@ export default function ConceptGame({ date, encodedSlug, concepts }: Props) {
 
   return (
     <div class="fy-game" style={{ marginTop: 24 }}>
-      {state.status === 'won' && (
-        <div class="fy-win">
-          <div class="left">
-            <div class="eyebrow">Acertou em {state.guesses.length} {state.guesses.length === 1 ? 'tentativa' : 'tentativas'}</div>
-            <h3>{target.nome}</h3>
+      {(state.status === 'won' || state.status === 'lost') && (() => {
+        const shareRows: CellStatus[][] = results.map(r => [
+          r.exact ? 'correct' : 'wrong',
+          r.epoca,
+          r.ramo,
+          r.escola,
+          r.filosofo,
+        ]);
+        const isWon = state.status === 'won';
+        const shareText = formatShare({
+          mode: 'concept',
+          date,
+          attempts: state.guesses.length,
+          maxAttempts: 6,
+          solved: isWon,
+          rows: shareRows,
+        });
+        return (
+          <div class={`fy-win${isWon ? '' : ' loss'}`}>
+            <div style={{ width: '100%' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24, flexWrap: 'wrap' }}>
+                <div class="left">
+                  <div class="eyebrow">
+                    {isWon
+                      ? `Acertou em ${state.guesses.length} ${state.guesses.length === 1 ? 'tentativa' : 'tentativas'}`
+                      : 'Sem acerto hoje'}
+                  </div>
+                  <h3>{isWon ? target.nome : `A resposta era ${target.nome}`}</h3>
+                </div>
+                <div class="fy-win-actions">
+                  <ShareButton
+                    text={shareText}
+                    forced={!!forcedSlug}
+                    helpText={isWon ? undefined : 'Mesmo sem acerto, vale partilhar a tentativa. Um X/6 tem a sua dignidade.'}
+                  />
+                  <a href={`/ideia/${target.slug}`} class="fy-share-secondary">
+                    {isWon ? `Ler sobre ${target.nome}` : 'Saiba mais'} →
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
-          <a href={`/ideia/${target.slug}`} class="right">Ler sobre {target.nome} →</a>
-        </div>
-      )}
-
-      {state.status === 'lost' && (
-        <div class="fy-win" style={{ borderColor: 'var(--ink-3)' }}>
-          <div class="left">
-            <div class="eyebrow" style={{ color: 'var(--ink-3)' }}>Sem acerto hoje</div>
-            <h3>A resposta era {target.nome}</h3>
-          </div>
-          <a href={`/ideia/${target.slug}`} class="right">Saiba mais →</a>
-        </div>
-      )}
+        );
+      })()}
 
       <div class="fy-cols">
         {COLUMNS.map(c => <div key={c} class="fy-col-head" style={{ textAlign: 'center' }}>{c}</div>)}

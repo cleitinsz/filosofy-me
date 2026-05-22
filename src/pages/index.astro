@@ -37,5 +37,5 @@ const concepts = ideas.map(i => ({
     <h1>Adivinhe o conceito</h1>
     <p class="sub">Você tem 6 tentativas para descobrir o conceito filosófico de hoje. O feedback por categoria guia o caminho.</p>
   </section>
-  <ConceptGame client:load date={today} encodedSlug={encoded} concepts={concepts} />
+  <ConceptGame client:only="preact" date={today} encodedSlug={encoded} concepts={concepts} />
 </BaseLayout>

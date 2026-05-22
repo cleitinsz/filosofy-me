@@ -37,5 +37,5 @@ const philosophersInfo = philosophers.map(p => {
     <h1>Adivinhe quem pensou</h1>
     <p class="sub">Quem é o filósofo por trás da ideia de hoje? Você tem 6 tentativas e feedback por categoria.</p>
   </section>
-  <PhilosopherGame client:load date={today} encodedSlug={encoded} philosophers={philosophersInfo} />
+  <PhilosopherGame client:only="preact" date={today} encodedSlug={encoded} philosophers={philosophersInfo} />
 </BaseLayout>

@@ -11,6 +11,11 @@ import ShareButton from './ShareButton';
 const MAX_GUESSES = 6;
 const COLUMNS = ['Filósofo', 'Época', 'Região', 'Escola', 'Influências'];
 
+function formatYear(n: number): string {
+  if (!Number.isFinite(n) || n === 0) return '—';
+  return n < 0 ? `${Math.abs(n)} a.C.` : String(n);
+}
+
 interface Props {
   date: string;
   encodedSlug: string;
@@ -63,7 +68,7 @@ export default function PhilosopherGame({ date, encodedSlug, philosophers }: Pro
 
   const remainingOptions = philosophers
     .filter(p => !state.guesses.includes(p.slug))
-    .map(p => ({ slug: p.slug, nome: p.nome, meta: `${p.anoNasc} · ${p.escola.join(', ')}` }));
+    .map(p => ({ slug: p.slug, nome: p.nome, meta: `${formatYear(p.anoNasc)} · ${p.escola.join(', ')}` }));
 
   const slugToName = new Map(philosophers.map(p => [p.slug, p.nome]));
   const formatInfluencias = (slugs: string[]) =>
@@ -124,7 +129,7 @@ export default function PhilosopherGame({ date, encodedSlug, philosophers }: Pro
         {results.map((r, i) => (
           <GuessRow key={i} cells={[
             { label: r.guess.nome, status: r.exact ? 'correct' : 'wrong' },
-            { label: String(r.guess.anoNasc), status: r.epoca },
+            { label: formatYear(r.guess.anoNasc), status: r.epoca },
             { label: r.guess.regiao, status: r.regiao },
             { label: r.guess.escola.join('/') || '—', status: r.escola },
             { label: formatInfluencias(r.guess.influencias), status: r.influencias },

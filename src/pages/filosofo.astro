@@ -17,19 +17,26 @@ const today = todayISO();
 const targetSlug = pickForDate(ideaIndex, today);
 const encoded = encodeAnswer(targetSlug);
 
-const philosophersInfo = philosophers.map(p => {
-  const [nasc] = p.data.epoca.split('-');
-  return {
-    slug: p.data.slug ?? p.slug,
-    nome: p.data.nome,
-    anoNasc: parseInt(nasc, 10),
-    regiao: p.data.regiao,
-    tradicao: p.data.tradicao,
-    escola: p.data.escola,
-    ramos: p.data.ramos,
-    influencias: p.data.influencias,
-  };
-});
+function parseBirthYear(epoca: string): number {
+  // Aceita "1844-1900", "~1844-1900", "428-348 a.C.", "~428-348 a.C.", "1947-"
+  const isBC = /a\.?\s*c\.?/i.test(epoca);
+  const clean = epoca.replace(/~/g, '').trim();
+  const match = clean.match(/\d+/);
+  if (!match) return 0;
+  const n = parseInt(match[0], 10);
+  return isBC ? -Math.abs(n) : n;
+}
+
+const philosophersInfo = philosophers.map(p => ({
+  slug: p.data.slug ?? p.slug,
+  nome: p.data.nome,
+  anoNasc: parseBirthYear(p.data.epoca),
+  regiao: p.data.regiao,
+  tradicao: p.data.tradicao,
+  escola: p.data.escola,
+  ramos: p.data.ramos,
+  influencias: p.data.influencias,
+}));
 ---
 <BaseLayout title="Filosofy — Filósofo do dia">
   <SiteHeader active="filosofo" />

@@ -1,13 +1,13 @@
 ---
 slug: aristoteles
 nome: Aristóteles
-epoca: 384-322 a.C.
+epoca: ~384-322 a.C.
 seculo: IV a.C.
 regiao: Ocidental
-tradicao: Filosofia Antiga Grega
-escola: [Peripatética]
-ramos: [Ética, Metafísica, Política, Estética, Ontologia]
-influencias: [platao]
-influenciou: [tomas-de-aquino, martha-nussbaum, g-e-m-anscombe]
+tradicao: Filosofia Antiga
+escola: [Liceu, Aristotelismo]
+ramos: [Lógica, Metafísica, Ética, Política]
+influencias: [platon]
+influenciou: []
 ---
-Discípulo de Platão e tutor de Alexandre, Aristóteles deslocou o centro da filosofia para a análise das formas de vida, dos seres naturais e das causas do que existe. No Liceu, construiu uma obra de amplitude rara, da lógica à zoologia, da poética à política. Em textos como "Ética a Nicômaco", "Metafísica" e "Poética", preferiu a observação dos processos concretos a qualquer separação rígida entre dois mundos. Sua marca é uma inteligência da medida: compreender algo é conhecer sua finalidade, seu modo de realização e o ponto em que excelência não é excesso nem carência, mas forma madura de equilíbrio.
+Aristóteles levou a herança platônica para um terreno mais classificatório, observacional e sistemático. Em vez de separar radicalmente o mundo sensível do inteligível, buscou entender causas, substância, finalidade e virtude no próprio mundo concreto. Sua obra atravessa lógica, biologia, ética e política, o que dá ao jogo uma figura com muita amplitude sem depender de referências externas. Ele fecha bem a linhagem grega com Platão, e suas ideias ficam fortes em temas como virtude, felicidade, causa final e meio-termo.

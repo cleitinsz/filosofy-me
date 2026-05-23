@@ -1,13 +1,13 @@
 ---
 slug: descartes
 nome: René Descartes
-epoca: 1596-1650
+epoca: ~1596-1650
 seculo: XVII
 regiao: Ocidental
-tradicao: Racionalismo
-escola: [Cartesianismo]
-ramos: [Epistemologia, Metafísica, Filosofia da Mente]
-influencias: [agostinho-de-hipona, avicena]
-influenciou: [espinosa, leibniz]
+tradicao: Filosofia Moderna
+escola: [Racionalismo]
+ramos: [Epistemologia, Metafísica, Matemática]
+influencias: []
+influenciou: [espinosa, leibniz, kant]
 ---
-Descartes quis fundar o conhecimento em terreno que resistisse ao erro, à tradição e ao costume. Em "Discurso do Método" e "Meditações", transformou a dúvida em instrumento rigoroso: não como ceticismo definitivo, mas como limpeza das crenças apressadas. O filósofo francês procurou um ponto de partida absolutamente certo e o encontrou no próprio ato de pensar. A partir daí, reergueu o edifício do saber, incluindo Deus, o mundo exterior e a distinção entre mente e corpo. Sua marca histórica foi inaugurar uma modernidade filosófica obcecada com fundamento e método. A razão, para ele, não vale porque consola, mas porque pode começar de novo.
+Descartes inaugura a modernidade filosófica com uma confiança radical na razão, na dúvida metódica e na busca por fundamento seguro. O "penso, logo existo" virou síntese cultural de um projeto maior: reconstruir o conhecimento a partir de clareza e distinção. Sua importância para o jogo está em abrir um cluster forte de racionalismo, além de fornecer ideias muito reconhecíveis e curtas. Ele dialoga bem com Espinosa e Leibniz, e sua presença ajuda a organizar o eixo moderno sem depender de filósofos fora do pacote.

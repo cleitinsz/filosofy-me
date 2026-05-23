@@ -22,7 +22,14 @@ const ideas = defineCollection({
     slug: z.string().optional(),
     nome: z.string(),
     filosofo: z.string(),
-    epoca: z.number().int(),
+    // Aceita número (1882) ou string com prefixo de incerteza (~1976 / ~380 a.C.)
+    epoca: z.union([z.number().int(), z.string()]).transform((v) => {
+      if (typeof v === 'number') return v;
+      const m = v.replace('~', '').match(/-?\d+/);
+      const n = m ? parseInt(m[0], 10) : NaN;
+      // Se contém "a.C." trata como negativo
+      return /a\.?\s*c\.?/i.test(v) ? -Math.abs(n) : n;
+    }),
     ramo: z.string(),
     escola: z.string(),
     similares: z.array(z.string()).default([]),

@@ -13,7 +13,63 @@ if (!existsSync(INPUT)) {
   process.exit(1);
 }
 
-const raw = readFileSync(INPUT, 'utf8').replace(/\r\n/g, '\n');
+const rawInput = readFileSync(INPUT, 'utf8').replace(/\r\n/g, '\n');
+
+// --- Normalize: tolerate Perplexity formats without --- separators,
+// missing array brackets, and section header lines.
+const FM_KEYS = new Set([
+  'slug', 'nome', 'epoca', 'seculo', 'regiao', 'tradicao', 'escola', 'ramos',
+  'influencias', 'influenciou',
+  'filosofo', 'ramo', 'similares', 'divergentes', 'data_publicacao',
+]);
+
+function normalize(input: string): string {
+  const lines = input.split('\n');
+  const out: string[] = [];
+  let inFM = false;
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const trimmed = line.trim();
+    // detect frontmatter key
+    const m = trimmed.match(/^([a-z_]+)\s*:/);
+    const isFMKey = !!(m && FM_KEYS.has(m[1]));
+    // section header heuristic: short line, no colon, next non-empty starts with "slug:"
+    const looksLikeHeader = (() => {
+      if (trimmed === '' || trimmed.length > 40 || trimmed.includes(':')) return false;
+      // peek next non-empty line
+      for (let j = i + 1; j < Math.min(i + 3, lines.length); j++) {
+        const t = lines[j].trim();
+        if (t === '') continue;
+        return t.startsWith('slug:');
+      }
+      return false;
+    })();
+    if (looksLikeHeader) continue; // strip
+
+    if (isFMKey) {
+      if (!inFM) {
+        // start frontmatter block
+        // ensure a blank line separation before --- if previous line wasn't blank
+        if (out.length > 0 && out[out.length - 1].trim() !== '') out.push('');
+        out.push('---');
+        inFM = true;
+      }
+      // fix broken array: `influencias: ]` -> `influencias: []`
+      const fixed = line.replace(/^(\s*[a-z_]+\s*:\s*)\]\s*$/, '$1[]');
+      out.push(fixed);
+    } else {
+      if (inFM) {
+        out.push('---');
+        inFM = false;
+      }
+      out.push(line);
+    }
+  }
+  if (inFM) out.push('---');
+  return out.join('\n');
+}
+
+const raw = normalize(rawInput);
 
 // Split on lines that are exactly "---" — alternates frontmatter/body
 const parts = raw.split(/^---\s*$/m);

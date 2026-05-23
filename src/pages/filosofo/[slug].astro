@@ -16,15 +16,31 @@ const { philosopher } = Astro.props;
 const { Content } = await philosopher.render();
 
 const allIdeas = await getCollection('ideas');
+const allPhilosophers = await getCollection('philosophers');
 const filSlug = philosopher.data.slug ?? philosopher.slug;
 const ideasDoFilosofo = allIdeas.filter(i => i.data.filosofo === filSlug);
 
+// "Influenciou" derivado bidirecionalmente: união do campo explícito + filósofos
+// cujo `influencias` inclui este slug. Garante grafo simétrico sem duplicar manutenção.
+const explicitInfluenciou = philosopher.data.influenciou ?? [];
+const reverseInfluenciou = allPhilosophers
+  .filter(p => (p.data.influencias ?? []).includes(filSlug))
+  .map(p => p.data.slug ?? p.slug);
+const influenciouSlugs = Array.from(new Set([...explicitInfluenciou, ...reverseInfluenciou]));
+
+// "Influências" derivado de forma análoga
+const explicitInfluencias = philosopher.data.influencias ?? [];
+const reverseInfluencias = allPhilosophers
+  .filter(p => (p.data.influenciou ?? []).includes(filSlug))
+  .map(p => p.data.slug ?? p.slug);
+const influenciasSlugs = Array.from(new Set([...explicitInfluencias, ...reverseInfluencias]));
+
 const influencias = (await Promise.all(
-  (philosopher.data.influencias ?? []).map((s: string) => getEntry('philosophers', s))
+  influenciasSlugs.map((s: string) => getEntry('philosophers', s))
 )).filter(Boolean);
 
 const influenciou = (await Promise.all(
-  (philosopher.data.influenciou ?? []).map((s: string) => getEntry('philosophers', s))
+  influenciouSlugs.map((s: string) => getEntry('philosophers', s))
 )).filter(Boolean);
 ---
 <BaseLayout title={`${philosopher.data.nome} — Filosofy`}>

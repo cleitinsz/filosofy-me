@@ -16,12 +16,28 @@ const { idea } = Astro.props;
 const { Content } = await idea.render();
 const filosofo = await getEntry('philosophers', idea.data.filosofo);
 
+const allIdeas = await getCollection('ideas');
+const ideaSlug = idea.data.slug ?? idea.slug;
+
+// Simétricos: união do campo explícito + ideias que apontam de volta pra esta.
+const explicitSimilares = idea.data.similares ?? [];
+const reverseSimilares = allIdeas
+  .filter(i => (i.data.similares ?? []).includes(ideaSlug))
+  .map(i => i.data.slug ?? i.slug);
+const similaresSlugs = Array.from(new Set([...explicitSimilares, ...reverseSimilares]));
+
+const explicitDivergentes = idea.data.divergentes ?? [];
+const reverseDivergentes = allIdeas
+  .filter(i => (i.data.divergentes ?? []).includes(ideaSlug))
+  .map(i => i.data.slug ?? i.slug);
+const divergentesSlugs = Array.from(new Set([...explicitDivergentes, ...reverseDivergentes]));
+
 const similares = (await Promise.all(
-  (idea.data.similares ?? []).map((s: string) => getEntry('ideas', s))
+  similaresSlugs.map((s: string) => getEntry('ideas', s))
 )).filter(Boolean);
 
 const divergentes = (await Promise.all(
-  (idea.data.divergentes ?? []).map((s: string) => getEntry('ideas', s))
+  divergentesSlugs.map((s: string) => getEntry('ideas', s))
 )).filter(Boolean);
 ---
 <BaseLayout title={`${idea.data.nome} — Filosofy`}>

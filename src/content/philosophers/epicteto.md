@@ -5,11 +5,8 @@ epoca: 50-135
 seculo: I-II
 regiao: Ocidental
 tradicao: Filosofia Helenístico-Romana
-escola:
-  - Estoicismo
-ramos:
-  - Ética
-  - Filosofia da Mente
+escola: [Estoicismo]
+ramos: [Ética, Filosofia da Mente]
 influencias: []
 influenciou: []
 ---

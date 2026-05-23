@@ -5,12 +5,8 @@ epoca: ~150-250
 seculo: II-III
 regiao: Oriental
 tradicao: Budismo Mahayana
-escola:
-  - Madhyamaka
-ramos:
-  - Ontologia
-  - Metafísica
-  - Epistemologia
+escola: [Madhyamaka]
+ramos: [Ontologia, Metafísica, Epistemologia]
 influencias: []
 influenciou: []
 ---

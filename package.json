@@ -13,6 +13,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "new-idea": "tsx src/scripts/new-idea.ts",
+    "split-import": "tsx src/scripts/split-import.ts",
+    "fix-refs": "tsx src/scripts/fix-refs.ts",
     "validate": "tsx src/scripts/validate.ts",
     "test:e2e": "playwright test"
   },

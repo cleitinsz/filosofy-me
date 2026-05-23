@@ -5,7 +5,9 @@ filosofo: hegel
 epoca: ~1807
 ramo: Metafísica
 escola: Idealismo alemão
-similares: []
+similares:
+  - luta-de-classes
+  - forma-substancia
 divergentes:
   - duvida-metodica
 data_publicacao: '2026-06-10'

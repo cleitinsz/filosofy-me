@@ -5,7 +5,9 @@ filosofo: aristoteles
 epoca: ~350 a.C.
 ramo: Metafísica
 escola: Aristotelismo
-similares: []
+similares:
+  - li-e-qi
+  - dialetica
 divergentes:
   - mundo-das-ideias
 data_publicacao: '2026-06-02'

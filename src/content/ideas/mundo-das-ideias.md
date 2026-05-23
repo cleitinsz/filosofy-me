@@ -5,7 +5,9 @@ filosofo: platon
 epoca: ~380 a.C.
 ramo: Metafísica
 escola: Platonismo
-similares: []
+similares:
+  - li-e-qi
+  - monadas
 divergentes:
   - forma-substancia
 data_publicacao: '2026-06-01'

@@ -5,7 +5,9 @@ filosofo: confucio
 epoca: ~450 a.C.
 ramo: Ética
 escola: Confucionismo
-similares: [imperativo-categorico, natureza-bondosa]
+similares:
+  - imperativo-categorico
+  - natureza-bondosa
 divergentes: []
 data_publicacao: '2026-06-03'
 frase_memoravel: A ordem social começa no aperfeiçoamento do comportamento cotidiano.

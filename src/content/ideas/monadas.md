@@ -5,7 +5,10 @@ filosofo: leibniz
 epoca: ~1714
 ramo: Metafísica
 escola: Racionalismo
-similares: [mundo-das-ideias, li-e-qi, duvida-metodica]
+similares:
+  - mundo-das-ideias
+  - li-e-qi
+  - duvida-metodica
 divergentes: []
 data_publicacao: '2026-06-08'
 frase_memoravel: O universo é feito de centros de percepção que convivem em ordem.

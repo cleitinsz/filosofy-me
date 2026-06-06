@@ -5,8 +5,11 @@ filosofo: arendt
 epoca: ~1963
 ramo: Política
 escola: Teoria Política
-similares: [biopoder]
-divergentes: [natureza-bondosa]
+similares:
+  - biopoder
+  - imperativo-categorico
+divergentes:
+  - natureza-bondosa
 data_publicacao: '2026-06-13'
 frase_memoravel: A ausência de pensamento pode tornar o ordinário capaz do pior.
 fonte: Eichmann em Jerusalém (1963)

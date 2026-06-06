@@ -5,8 +5,11 @@ filosofo: hegel
 epoca: ~1807
 ramo: Metafísica
 escola: Idealismo Alemão
-similares: [luta-de-classes, forma-substancia]
-divergentes: [duvida-metodica]
+similares:
+  - luta-de-classes
+  - forma-substancia
+divergentes:
+  - duvida-metodica
 data_publicacao: '2026-06-10'
 frase_memoravel: A verdade não aparece pronta; ela se desenvolve ao atravessar conflitos.
 fonte: Fenomenologia do Espírito (1807)

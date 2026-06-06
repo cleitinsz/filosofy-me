@@ -5,9 +5,11 @@ filosofo: descartes
 epoca: 1641
 ramo: Filosofia da Mente
 escola: Racionalismo
-similares: [duvida-metodica]
-divergentes: [hilemorfismo-da-alma]
-data_publicacao: "2026-06-18"
+similares:
+  - duvida-metodica
+divergentes:
+  - hilemorfismo-da-alma
+data_publicacao: '2026-06-18'
 frase_memoravel: A dúvida mais absoluta ainda confirma que há um eu pensando.
 fonte: Meditações (1641)
 ---

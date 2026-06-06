@@ -5,7 +5,10 @@ filosofo: espinosa
 epoca: ~1677
 ramo: Ética
 escola: Racionalismo
-similares: [natureza-bondosa, eterno-retorno]
+similares:
+  - natureza-bondosa
+  - eterno-retorno
+  - hilemorfismo-da-alma
 divergentes: []
 data_publicacao: '2026-06-07'
 frase_memoravel: Viver é tender a conservar e aumentar a própria potência de existir.

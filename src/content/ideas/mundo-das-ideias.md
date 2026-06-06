@@ -5,8 +5,11 @@ filosofo: platon
 epoca: ~380 a.C.
 ramo: Metafísica
 escola: Platonismo
-similares: [li-e-qi, monadas]
-divergentes: [forma-substancia]
+similares:
+  - li-e-qi
+  - monadas
+divergentes:
+  - forma-substancia
 data_publicacao: '2026-06-01'
 frase_memoravel: O que vemos muda; o que a razão alcança dá medida ao que é.
 fonte: A República (c. 380 a.C.)

@@ -58,6 +58,15 @@ const influenciou = (await Promise.all(
       <Content />
     </div>
 
+    {(philosopher.data.obras_principais ?? []).length > 0 && (
+      <p class="fy-obras">
+        <span class="label">Obras principais</span>
+        {philosopher.data.obras_principais.map((o: string, i: number) => (
+          <span class="titulo">{o}{i < philosopher.data.obras_principais.length - 1 ? ' · ' : ''}</span>
+        ))}
+      </p>
+    )}
+
     <div class="fy-relations">
       {ideasDoFilosofo.length > 0 && (
         <section class="fy-rel-section">

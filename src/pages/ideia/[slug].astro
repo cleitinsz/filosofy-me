@@ -51,6 +51,12 @@ const divergentes = (await Promise.all(
       <span>{idea.data.escola}</span>
     </div>
     <h1 class="fy-h1">{idea.data.nome}</h1>
+    {idea.data.frase_memoravel && (
+      <blockquote class="fy-pullquote">
+        {idea.data.frase_memoravel}
+        {idea.data.fonte && <span class="src">{idea.data.fonte}</span>}
+      </blockquote>
+    )}
     <div class="fy-body">
       <Content />
     </div>

@@ -474,6 +474,43 @@
   margin: 0 auto;
   padding: 0 24px;
 }
+/* Cabeçalho do filósofo com portrait */
+.fy-phil-head {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 8px;
+}
+.fy-phil-head-text { min-width: 0; }
+.fy-phil-head .fy-h1 { font-size: 56px; }
+.fy-portrait {
+  flex: 0 0 auto;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  filter: grayscale(1) sepia(0.12);
+  border: 1px solid var(--rule);
+  background: var(--bg-sunken);
+}
+.fy-portrait.fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif);
+  font-size: 44px;
+  font-weight: 380;
+  color: var(--carmim);
+  filter: none;
+  user-select: none;
+}
+@media (max-width: 640px) {
+  .fy-phil-head { gap: 16px; }
+  .fy-portrait { width: 68px; height: 68px; }
+  .fy-portrait.fallback { font-size: 32px; }
+  .fy-phil-head .fy-h1 { font-size: 40px; }
+}
+
 /* Obras principais (página do filósofo) */
 .fy-obras {
   margin-top: 28px;

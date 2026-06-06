@@ -42,18 +42,27 @@ const influencias = (await Promise.all(
 const influenciou = (await Promise.all(
   influenciouSlugs.map((s: string) => getEntry('philosophers', s))
 )).filter(Boolean);
+
+const inicial = philosopher.data.nome.trim().charAt(0).toUpperCase();
 ---
 <BaseLayout title={`${philosopher.data.nome} — Filosofy`}>
   <SiteHeader />
   <article class="fy-article" style="padding-top:48px;">
-    <div class="fy-meta">
-      <span>{philosopher.data.epoca}</span>
-      <span class="dot">·</span>
-      <span>{philosopher.data.tradicao}</span>
-      <span class="dot">·</span>
-      <span>{philosopher.data.escola.join(', ')}</span>
+    <div class="fy-phil-head">
+      {philosopher.data.imagem
+        ? <img class="fy-portrait" src={`/portraits/${philosopher.data.imagem}`} alt={philosopher.data.nome} width="96" height="96" loading="eager" />
+        : <span class="fy-portrait fallback" aria-hidden="true">{inicial}</span>}
+      <div class="fy-phil-head-text">
+        <div class="fy-meta">
+          <span>{philosopher.data.epoca}</span>
+          <span class="dot">·</span>
+          <span>{philosopher.data.tradicao}</span>
+          <span class="dot">·</span>
+          <span>{philosopher.data.escola.join(', ')}</span>
+        </div>
+        <h1 class="fy-h1">{philosopher.data.nome}</h1>
+      </div>
     </div>
-    <h1 class="fy-h1">{philosopher.data.nome}</h1>
     <div class="fy-body">
       <Content />
     </div>

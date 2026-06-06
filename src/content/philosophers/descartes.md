@@ -9,5 +9,6 @@ escola: [Racionalismo]
 ramos: [Epistemologia, Metafísica, Matemática]
 influencias: []
 influenciou: [espinosa, leibniz, kant]
+obras_principais: [Discurso do Método, Meditações Metafísicas]
 ---
-Descartes inaugura a modernidade filosófica com uma confiança radical na razão, na dúvida metódica e na busca por fundamento seguro. O "penso, logo existo" virou síntese cultural de um projeto maior: reconstruir o conhecimento a partir de clareza e distinção. Sua importância para o jogo está em abrir um cluster forte de racionalismo, além de fornecer ideias muito reconhecíveis e curtas. Ele dialoga bem com Espinosa e Leibniz, e sua presença ajuda a organizar o eixo moderno sem depender de filósofos fora do pacote.
+Descartes inaugura a modernidade filosófica com uma confiança radical na razão, na dúvida metódica e na busca por fundamento seguro. O "penso, logo existo" tornou-se a síntese cultural de um projeto maior: reconstruir o conhecimento a partir de ideias claras e distintas. Matemático além de filósofo, sonhou com um saber unificado e certo. A razão, para ele, não vale porque consola, mas porque pode recomeçar do zero sobre bases que resistem à suspeita mais radical.

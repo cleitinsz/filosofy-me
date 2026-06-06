@@ -4,11 +4,11 @@ nome: Banalidade do Mal
 filosofo: arendt
 epoca: ~1963
 ramo: Política
-escola: Teoria política
-similares:
-  - biopoder
-divergentes:
-  - natureza-bondosa
+escola: Teoria Política
+similares: [biopoder]
+divergentes: [natureza-bondosa]
 data_publicacao: '2026-06-13'
+frase_memoravel: A ausência de pensamento pode tornar o ordinário capaz do pior.
+fonte: Eichmann em Jerusalém (1963)
 ---
-Em Eichmann em Jerusalém, Arendt formula a expressão "banalidade do mal" para descrever a combinação entre obediência, rotina burocrática e incapacidade de pensar criticamente. A força da ideia está em mostrar que o mal extremo pode nascer de procedimentos comuns, não apenas de monstros excepcionais. Uma paráfrase fiel seria: a ausência de julgamento pode tornar o ordinário perigoso. É uma entrada muito boa para o jogo porque já circula fora da filosofia, mas conserva precisão conceitual. Ela também liga bem Arendt a esfera pública e natalidade.
+Em Eichmann em Jerusalém, Arendt cunha a expressão ao observar não um monstro, mas um funcionário diligente, incapaz de pensar a partir do ponto de vista de outro. A força perturbadora da ideia está em mostrar que o mal extremo pode brotar de obediência, rotina burocrática e conformismo — não de uma vontade demoníaca. O perigo não é só a crueldade deliberada, mas a renúncia ao juízo, a recusa de parar e pensar.

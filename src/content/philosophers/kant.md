@@ -5,9 +5,10 @@ epoca: ~1724-1804
 seculo: XVIII
 regiao: Ocidental
 tradicao: Filosofia Moderna
-escola: [Idealismo transcendental]
+escola: [Idealismo Transcendental]
 ramos: [Epistemologia, Ética, Estética]
 influencias: [descartes, espinosa, leibniz]
 influenciou: [hegel, marx, nietzsche]
+obras_principais: [Crítica da Razão Pura, Crítica da Razão Prática, Crítica do Juízo]
 ---
-Kant é o grande organizador da virada crítica: ele pergunta não apenas o que conhecemos, mas sob quais condições o conhecimento é possível. Isso o torna uma ponte entre racionalismo, ética e idealismo alemão, além de ser um nome incontornável para qualquer pacote filosófico. Sua linguagem combina rigor e conceitos muito famosos, como dever, autonomia e imperativo. No grafo fechado, ele funciona como nó central que prepara Hegel, Marx e Nietzsche sem precisar de referências externas.
+Kant operou a virada crítica da filosofia: perguntou não apenas o que conhecemos, mas sob quais condições o conhecimento é sequer possível. As três Críticas reordenam os problemas do saber, da moral e do gosto, mostrando que a experiência é estruturada por formas e categorias que o próprio sujeito traz. Na ética, fez da autonomia o centro: a maturidade começa quando o pensamento aceita responder por si, dando a si mesmo a lei a que obedece.

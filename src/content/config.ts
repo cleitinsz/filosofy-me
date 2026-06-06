@@ -13,6 +13,9 @@ const philosophers = defineCollection({
     ramos: z.array(z.string()),
     influencias: z.array(z.string()).default([]),
     influenciou: z.array(z.string()).default([]),
+    obras_principais: z.array(z.string()).default([]),
+    // Nome de arquivo em public/portraits/ (opcional — sem ele, usa fallback tipográfico)
+    imagem: z.string().optional(),
   }),
 });
 
@@ -35,6 +38,10 @@ const ideas = defineCollection({
     similares: z.array(z.string()).default([]),
     divergentes: z.array(z.string()).default([]),
     data_publicacao: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    // Frase-síntese destacada como pullquote na página da ideia
+    frase_memoravel: z.string().optional(),
+    // Obra-fonte onde a ideia é formulada (ex: "Crítica do Juízo (1790)")
+    fonte: z.string().optional(),
   }),
 });
 

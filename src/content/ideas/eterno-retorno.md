@@ -5,10 +5,10 @@ filosofo: nietzsche
 epoca: ~1882
 ramo: Metafísica
 escola: Niilismo
-similares:
-  - conatus
-divergentes:
-  - imperativo-categorico
+similares: [conatus]
+divergentes: [imperativo-categorico]
 data_publicacao: '2026-06-12'
+frase_memoravel: Viver como se cada instante tivesse de ser querido de novo, para sempre.
+fonte: A Gaia Ciência (1882)
 ---
-Em A Gaia Ciência e em Assim Falou Zaratustra, o eterno retorno aparece como uma das formulações mais inquietantes de Nietzsche. A hipótese convida a imaginar a vida inteira repetida infinitamente, o que funciona como prova de afirmação ou recusa da existência. Uma paráfrase fiel seria: viver como se cada instante tivesse de ser querido de novo, sem reservas. A ideia é excelente para o jogo porque é muito famosa, curta e imediatamente reconhecível. Também conversa com vontade de potência e transvaloração, fechando o bloco nietzschiano.
+Em A Gaia Ciência e em Assim Falou Zaratustra, o eterno retorno aparece como uma das hipóteses mais inquietantes de Nietzsche. E se a vida inteira, em cada detalhe e dor, tivesse de se repetir infinitamente, idêntica? Mais do que uma tese cosmológica, a ideia funciona como teste ético e existencial: só ama de fato a vida quem poderia desejar revivê-la sem subtrair nada. É o peso de afirmar a existência sem o consolo de um além.

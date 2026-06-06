@@ -5,8 +5,10 @@ filosofo: descartes
 epoca: 1641
 ramo: Filosofia da Mente
 escola: Racionalismo
-similares: []
-divergentes: []
+similares: [duvida-metodica]
+divergentes: [hilemorfismo-da-alma]
 data_publicacao: "2026-06-18"
+frase_memoravel: A dúvida mais absoluta ainda confirma que há um eu pensando.
+fonte: Meditações (1641)
 ---
-No coração das Meditações, o cogito aparece como o ponto de partida da certeza: enquanto duvida, o sujeito não pode negar que pensa. Descartes usa essa descoberta para estabelecer uma base firme contra o ceticismo e reconstruir o conhecimento sobre fundamentos seguros. O cogito não resolve todos os problemas, mas inaugura uma nova centralidade da subjetividade na filosofia moderna. Em paráfrase fiel, a dúvida absoluta ainda confirma que há um eu pensando.
+No coração das Meditações, o cogito surge como o ponto onde a dúvida se vira contra si mesma: posso duvidar de tudo, mas não de que, enquanto duvido, penso — e, pensando, existo. Descartes faz dessa certeza inabalável a base contra o ceticismo e o ponto de partida para reconstruir o conhecimento. Com ela, a subjetividade ganha um lugar central na filosofia moderna: o eu que pensa torna-se o solo firme sob o qual tudo o mais será reerguido.

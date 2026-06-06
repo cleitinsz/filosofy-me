@@ -5,9 +5,10 @@ epoca: ~1818-1883
 seculo: XIX
 regiao: Ocidental
 tradicao: Filosofia Continental
-escola: [Materialismo histórico]
+escola: [Materialismo Histórico]
 ramos: [Política, Economia, História]
 influencias: [hegel]
 influenciou: [foucault, arendt]
+obras_principais: [O Capital, Manifesto do Partido Comunista]
 ---
-Marx transforma a herança hegeliana em crítica material das relações sociais, do trabalho e da ideologia. Em vez de começar pelo espírito, parte das condições históricas concretas e das estruturas econômicas que organizam a vida social. Isso o torna indispensável para um pacote com linha crítica e política forte. No jogo, ele gera ideias muito marcantes e populares, como luta de classes, alienação e revolução, além de dialogar de forma produtiva com Foucault e Arendt dentro do conjunto.
+Marx transformou a herança hegeliana em crítica material das relações sociais, do trabalho e da ideologia. Em vez de começar pelo espírito, partiu das condições históricas concretas e das estruturas econômicas que organizam a vida em comum. O trabalho, sob o capital, torna-se uma força estranhada de si mesma. Seu estilo alterna precisão conceitual e fúria satírica, fiel à sentença de que não basta interpretar o mundo — embora transformá-lo exija, antes, a anatomia do presente.

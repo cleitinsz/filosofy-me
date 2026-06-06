@@ -9,5 +9,6 @@ escola: [Racionalismo]
 ramos: [Metafísica, Lógica, Teologia]
 influencias: [descartes, espinosa]
 influenciou: []
+obras_principais: [Monadologia, Discurso de Metafísica]
 ---
-Leibniz completa o trio racionalista com uma metafísica de mônadas, harmonia e razão suficiente. Ele conversa bem com Descartes e Espinosa sem virar repetição, porque oferece outro vocabulário para a unidade do real e a inteligibilidade do mundo. Também é ótimo para o jogo porque sua obra admite conceitos emblemáticos e memoráveis. Como parte do mesmo pacote, ele ajuda a formar um cluster em que os jogadores podem reconhecer família conceitual sem sair do grafo interno.
+Leibniz reuniu diplomacia, matemática, direito e metafísica numa obra fragmentária e brilhante. Concebeu o universo como composto por mônadas — centros de força e percepção sem janelas entre si — articulados por uma harmonia pré-estabelecida. Inventor do cálculo ao lado de Newton, sonhava com uma língua universal que reduzisse o desacordo a cálculo. Seu cosmos é de inteligibilidade refinada, governado pelo princípio de que nada é sem razão, mesmo quando a razão nos escapa.

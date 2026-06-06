@@ -9,7 +9,6 @@ escola: [Estruturalismo, Genealogia]
 ramos: [Política, História, Epistemologia]
 influencias: [nietzsche, arendt]
 influenciou: []
+obras_principais: [Vigiar e Punir, História da Sexualidade, As Palavras e as Coisas]
 ---
-Foucault examina como saber, poder e subjetividade se constroem historicamente em práticas e instituições. Sua genealogia é um desdobramento contemporâneo muito fértil da crítica nietzschiana, e sua relação com Arendt reforça o bloco político do pacote. Ele funciona bem como ápice do eixo do século XX, com vocabulário forte e reconhecível. Para o jogo, é uma escolha excelente porque permite ideias densas, mas ainda populares, como biopoder, disciplina e vigilância.
-
-Ideias
+Foucault investigou como saberes, instituições e técnicas produzem sujeitos, normalidades e regimes de verdade. Recusou narrativas lineares de progresso para mapear dispositivos, práticas e estratégias de poder. Seu gesto é genealógico: mostrar que aquilo que parece natural ou inevitável tem história, conflito e custo humano. Não se trata só de repressão — o poder também fabrica condutas, discursos e identidades. Onde muitos viam instituições neutras, ele via laboratórios de subjetivação.

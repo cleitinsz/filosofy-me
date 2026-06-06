@@ -8,6 +8,7 @@ tradicao: Filosofia Moderna
 escola: [Racionalismo]
 ramos: [Metafísica, Ética, Política]
 influencias: [descartes]
-influenciou: [kant]
+influenciou: [nietzsche]
+obras_principais: [Ética, Tratado Teológico-Político]
 ---
-Espinosa radicaliza o racionalismo ao pensar realidade, Deus e natureza como uma unidade profunda. Sua filosofia combina geometria conceitual, crítica das paixões e uma ética da liberdade entendida como compreensão. Ele é valioso no pacote porque mantém ligação direta com Descartes e, ao mesmo tempo, abre espaço para leituras posteriores de autonomia, necessidade e imanência. É um filósofo muito forte para pistas de linguagem curta e para ideias densas, como substância, conatus e alegria ativa.
+Espinosa escreveu contra superstições teológicas e contra a ideia de um sujeito soberano, fechado em si. Na Ética, organizada more geometrico, propôs um universo de uma única substância infinita — Deus ou Natureza — da qual tudo o mais é modo. Corpo e mente deixam de ser reinos separados para serem expressões de uma mesma realidade. Austera e libertadora, sua filosofia ensina que a servidão nasce de afetos passivos, e a liberdade, de compreender a necessidade.

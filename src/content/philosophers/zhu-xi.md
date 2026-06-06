@@ -9,5 +9,6 @@ escola: [Neoconfucionismo]
 ramos: [Metafísica, Ética, Educação]
 influencias: [mencio]
 influenciou: []
+obras_principais: [Comentários aos Quatro Livros]
 ---
-Zhu Xi é o grande sistematizador do neoconfucionismo e fecha a linhagem chinesa com densidade conceitual. Ele reorganizou a tradição clássica a partir de princípios, investigação e cultivo moral, dando ao confucionismo uma arquitetura metafísica mais explícita. Sua leitura dos clássicos tornou-se central por séculos na educação chinesa. No pacote, ele ajuda a mostrar como uma tradição pode atravessar séculos sem se desfazer. É também uma boa ponte entre ética, cosmologia e prática intelectual.
+Zhu Xi é o grande sistematizador do neoconfucionismo. Reorganizou a tradição clássica a partir da articulação entre princípio (li) e energia material (qi), com forte ênfase na investigação das coisas e no cultivo moral. Sua leitura dos clássicos tornou-se a base da educação chinesa por séculos, moldando os exames imperiais e a formação de gerações de letrados. Em sua obra, conhecer o mundo e aperfeiçoar o caráter são faces de um mesmo movimento.

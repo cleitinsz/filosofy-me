@@ -5,10 +5,10 @@ filosofo: foucault
 epoca: ~1976
 ramo: Política
 escola: Genealogia
-similares:
-  - luta-de-classes
-  - banalidade-do-mal
+similares: [luta-de-classes, banalidade-do-mal]
 divergentes: []
 data_publicacao: '2026-06-14'
+frase_memoravel: O poder moderno não apenas proíbe; ele administra e organiza a vida.
+fonte: História da Sexualidade, vol. 1 (1976)
 ---
-Em História da Sexualidade, volume 1, Foucault descreve o biopoder como o conjunto de técnicas pelas quais a vida é administrada, regulada e normalizada por instituições e saberes. A ideia é central para entender sua análise de poder, corpo e subjetividade. Uma paráfrase fiel seria: o poder moderno não apenas proíbe; ele organiza a vida. É uma palavra muito forte para o jogo porque é técnica, famosa e ligada diretamente a um autor do pacote. Além disso, conversa bem com disciplina e vigilância, completando o cluster foucaultiano.
+Em História da Sexualidade, Foucault descreve o biopoder como o conjunto de técnicas pelas quais a própria vida — nascimentos, saúde, sexualidade, populações — passa a ser administrada, medida e normalizada por instituições e saberes. O poder deixa de ser apenas a espada que pune e tira; torna-se a gestão que fomenta, regula e otimiza. Daí a ideia inquieta de que somos governados menos por interdições do que por normas que moldam o que consideramos vida saudável.

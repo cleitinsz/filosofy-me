@@ -24,3 +24,10 @@ pnpm-debug.log*
 .idea/
 import.md
 relations.md
+
+# local agent config
+.claude/
+
+# playwright artifacts
+test-results/
+playwright-report/
